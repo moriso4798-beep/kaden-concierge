@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: kaden-concierge
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python live_catalog_server.py
+    healthCheckPath: /health
+    envVars:
+      - key: OPEN_BROWSER
+        value: "0"
+      - key: KADEN_CACHE_FILE
+        value: /tmp/latest_catalog_cache.json
